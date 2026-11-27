@@ -1,0 +1,7 @@
+#!/bin/bash
+
+echo "[BlackVault] Starting backup maintenance..."
+
+source /opt/backup/maintenance.conf
+
+echo "[BlackVault] Maintenance completed."

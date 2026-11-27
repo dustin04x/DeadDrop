@@ -1,0 +1,28 @@
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# Logs and runtime outputs
+*.log
+logs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor and IDE configurations
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temporary test scripts and uploaded artifacts
+web/uploads/*
+!web/uploads/.gitkeep
+
+# Generated test artifacts (but preserve the committed test suite)
+test_*.php
+!testing/test_web.php
+*.tmp

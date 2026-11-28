@@ -11,9 +11,9 @@
 | **Machine Name** | DEAD DROP |
 | **Difficulty** | Easy / Beginner |
 | **Category** | Boot-to-Root / Web / Privilege Escalation |
-| **Target OS** | Debian 12 (Bookworm) |
-| **Init / Process Supervisor** | Supervisord |
-| **Services Exposed** | HTTP (Nginx / PHP 8.2-FPM), SSH (OpenSSH) |
+| **Target OS** | Alpine Linux 3.24.4 (x86_64) |
+| **Init / Process Supervisor** | OpenRC |
+| **Services Exposed** | HTTP (Nginx / PHP 8.5-FPM), SSH (OpenSSH) |
 | **Intended Flags** | `user.txt` (`/home/d.miller/user.txt`), `root.txt` (`/root/root.txt`) |
 
 ---
@@ -73,6 +73,16 @@ dead-drop/
 │   └── uploads/                 # Storage directory for uploaded files
 ├── Dockerfile                   # Container build recipe
 ├── docker-compose.yml           # Compose service definition with port mappings
+├── vm/                          # Alpine Linux VM build scripts & skel
+│   ├── build-vm.sh              # Automated VM image build
+│   ├── test-vm.sh               # VM validation test suite (15 checks)
+│   ├── README.md                # VM import/boot/network guide
+│   └── skel/                    # Provisioning skeleton (scripts, configs)
+├── dist/                        # Built VM artifacts (gitignored binaries)
+│   ├── dead-drop.qcow2          # QEMU disk image
+│   ├── dead-drop.img.xz         # Compressed raw disk image
+│   ├── dead-drop.ova            # VirtualBox appliance
+│   └── SHA256SUMS               # Checksums of all artifacts
 ├── CONTRIBUTING.md              # Guidelines for reporting bugs and contributing
 ├── LICENSE                      # MIT License
 ├── README.md                    # Project landing page & documentation
@@ -94,9 +104,15 @@ dead-drop/
 ## Project Status
 
 > [!IMPORTANT]
-> **Current Status**: Docker Development Build.
-> 
-> This repository contains a fully working Docker-based deployment. It is not currently packaged as a standalone virtual machine image (such as an `.ova` or `.qcow2` appliance). Users who wish to practice in a VM hypervisor can build a standard Debian 12 VM using the commands specified in `Dockerfile`.
+> **Current Status**: Alpine Linux VM packaged + Docker development build.
+>
+> DEAD DROP is available as a bootable, distributable Alpine Linux 3.24.4 VM
+> (`.qcow2`, `.img.xz`, `.ova`) built with `alpine-make-vm-image`. Release
+> assets and checksums are published on GitHub at
+> https://github.com/dustin04x/DeadDrop/releases/tag/v1.0.0.
+>
+> A Docker-based deployment is also preserved in the repository root
+> (`Dockerfile`, `docker-compose.yml`) for container-based testing.
 
 ---
 
@@ -104,6 +120,7 @@ dead-drop/
 
 - **Docker Engine**: Version 20.10 or newer
 - **Docker Compose**: Version 2.0 or newer
+- **VM hypervisor** (for VM build): QEMU/KVM, `qemu-img`, `xorriso`, VirtualBox (`VBoxManage`)
 - **Host Tools (for testing)**: `curl`, `ssh`, web browser, network scanner (e.g., `nmap`)
 
 ---

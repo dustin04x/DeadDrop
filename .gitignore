@@ -26,3 +26,9 @@ web/uploads/*
 test_*.php
 !testing/test_web.php
 *.tmp
+build/
+dist/
+*.qcow2
+*.img
+*.ova
+*.vdi

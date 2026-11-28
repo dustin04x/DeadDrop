@@ -126,10 +126,19 @@ VBoxManage export "$OVA_VM_NAME" \
     --output "$DIST_DIR/$OVA_NAME" \
     --manifest
 
+if command -v xz >/dev/null 2>&1; then
+    log "Compressing raw IMG to xz..."
+    xz -k -f -T0 "$DIST_DIR/$IMG_NAME"
+fi
+
 log "[4/5] Generating SHA256SUMS..."
 (
     cd "$DIST_DIR"
-    sha256sum "$QCOW_NAME" "$IMG_NAME" "$OVA_NAME" > SHA256SUMS
+    if [[ -f "$IMG_NAME.xz" ]]; then
+        sha256sum "$QCOW_NAME" "$IMG_NAME" "$IMG_NAME.xz" "$OVA_NAME" > SHA256SUMS
+    else
+        sha256sum "$QCOW_NAME" "$IMG_NAME" "$OVA_NAME" > SHA256SUMS
+    fi
 )
 
 log "[5/5] Build complete."

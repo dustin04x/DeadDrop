@@ -32,6 +32,12 @@ mkdir -p /tmp/dead-drop-source
 tar -xzf "$SEED_DIR/dead-drop-source.tar.gz" -C /tmp/dead-drop-source
 
 cp -a /tmp/dead-drop-source/web/. /var/www/dead-drop/
+if [[ -f /var/www/dead-drop/backups/bv-backup-20240314.tar.gz ]]; then
+    cp /var/www/dead-drop/backups/bv-backup-20240314.tar.gz /opt/backup/bv-backup-20240314.tar.gz
+    chown d.miller:d.miller /opt/backup/bv-backup-20240314.tar.gz 2>/dev/null || true
+    chmod 0644 /opt/backup/bv-backup-20240314.tar.gz
+    rm -rf /var/www/dead-drop/backups
+fi
 cp /tmp/dead-drop-source/config/nginx.conf /etc/nginx/sites-available/default
 cp /tmp/dead-drop-source/config/sshd_config /etc/ssh/sshd_config
 install -o root -g root -m 0755 \
@@ -43,6 +49,7 @@ if ! id d.miller >/dev/null 2>&1; then
     useradd -m -s /bin/bash d.miller
 fi
 echo 'd.miller:V@ult2024!Secure' | chpasswd
+chmod 0750 /home/d.miller
 
 # The intended privilege-escalation weakness: root runs this script,
 # which sources a configuration file writable by d.miller.
@@ -68,9 +75,10 @@ chown -R www-data:www-data /var/www/dead-drop/uploads
 chmod 0777 /var/www/dead-drop/uploads
 
 # Recreate the challenge flags on the native VM.
+log "Creating challenge flags..."
 printf '%s\n' 'D34dDr0p{1t5_34sy_4nyw4y5}' > /home/d.miller/user.txt
 chown d.miller:d.miller /home/d.miller/user.txt
-chmod 0644 /home/d.miller/user.txt
+chmod 0600 /home/d.miller/user.txt
 
 printf '%s\n' 'D34dDr0p{r00t_15_4n0th3r_5t3p}' > /root/root.txt
 chown root:root /root/root.txt

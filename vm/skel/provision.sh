@@ -63,6 +63,12 @@ log "Deploying web application..."
 mkdir -p /tmp/ddsrc
 tar -xzf /mnt/dead-drop-source.tar.gz -C /tmp/ddsrc
 cp -a /tmp/ddsrc/web/. /var/www/dead-drop/
+if [ -f /var/www/dead-drop/backups/bv-backup-20240314.tar.gz ]; then
+    cp /var/www/dead-drop/backups/bv-backup-20240314.tar.gz /opt/backup/bv-backup-20240314.tar.gz
+    chown d.miller:d.miller /opt/backup/bv-backup-20240314.tar.gz 2>/dev/null || true
+    chmod 0644 /opt/backup/bv-backup-20240314.tar.gz
+    rm -rf /var/www/dead-drop/backups
+fi
 cat > /etc/ssh/sshd_config <<'SSHD'
 Port 22
 AddressFamily any
@@ -142,7 +148,8 @@ server {
     }
 
     location /backups/ {
-        autoindex on;
+        deny all;
+        return 403;
     }
 
     location ~ \.php$ {
@@ -189,6 +196,11 @@ if ! id d.miller >/dev/null 2>&1; then
     useradd -m -s /bin/bash d.miller
 fi
 echo 'd.miller:V@ult2024!Secure' | chpasswd
+chmod 0750 /home/d.miller
+chown d.miller:d.miller /home/d.miller
+if [ -f /opt/backup/bv-backup-20240314.tar.gz ]; then
+    chown d.miller:d.miller /opt/backup/bv-backup-20240314.tar.gz
+fi
 
 # -----------------------------------------------------------
 # Privilege-escalation path: writable sourced config + sudo
@@ -209,7 +221,7 @@ chmod 0440 /etc/sudoers.d/d-miller
 log "Creating challenge flags..."
 printf '%s\n' 'D34dDr0p{1t5_34sy_4nyw4y5}' > /home/d.miller/user.txt
 chown d.miller:d.miller /home/d.miller/user.txt
-chmod 0644 /home/d.miller/user.txt
+chmod 0600 /home/d.miller/user.txt
 
 printf '%s\n' 'D34dDr0p{r00t_15_4n0th3r_5t3p}' > /root/root.txt
 chown root:root /root/root.txt

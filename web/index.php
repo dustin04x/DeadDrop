@@ -17,7 +17,7 @@ header("X-Ingestion-Protocol: Legacy-Drop-v1.4");
   <link rel="stylesheet" href="assets/style.css">
   <!-- System Maintenance Notice:
        Node BV-SRV-04 has reached end-of-life. 
-       Scheduled maintenance backup archive relocated to /backups/ before server decommissioning.
+       Scheduled maintenance backup archive relocated to local filesystem (/opt/backup/) before server decommissioning.
        For questions contact: d.miller@blackvault.internal
   -->
 </head>
@@ -114,8 +114,8 @@ header("X-Ingestion-Protocol: Legacy-Drop-v1.4");
               <tr>
                 <td class="code-val">2024-03-14 02:15</td>
                 <td>SYS_BACKUP</td>
-                <td><span class="code-val">/backups/bv-backup-20240314.tar.gz</span></td>
-                <td><span class="badge badge-info">Archived</span></td>
+                <td><span class="code-val">/opt/backup/bv-backup-20240314.tar.gz</span></td>
+                <td><span class="badge badge-info">Local Stored</span></td>
               </tr>
               <tr>
                 <td class="code-val">2024-03-13 18:42</td>
@@ -172,8 +172,8 @@ header("X-Ingestion-Protocol: Legacy-Drop-v1.4");
             <span class="metric-value">/uploads/</span>
           </div>
           <div class="metric-row">
-            <span class="metric-label">Snapshot Archive</span>
-            <span class="metric-value">/backups/</span>
+            <span class="metric-label">Local Backup Path</span>
+            <span class="metric-value">/opt/backup/</span>
           </div>
           <div class="metric-row">
             <span class="metric-label">Assigned Operator</span>

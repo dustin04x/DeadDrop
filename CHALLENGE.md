@@ -32,9 +32,11 @@ unpurged on the node, providing an initial foothold into the host environment.
 
 - The web upload endpoint (`/upload.php`) accepts any file type, including
   `.php`, and stores them in `/uploads/` inside the web root. Uploaded PHP
-  files are executed by PHP-FPM.
-- The backup directory (`/backups/`) has directory indexing enabled and
-  exposes `bv-backup-20240314.tar.gz`.
+  files are executed by PHP-FPM, providing initial remote code execution.
+- Operational backup archives are staged locally on the internal filesystem in
+  `/opt/backup/` (containing handover notes with operator credentials),
+  accessible once an initial local foothold is established via RCE. Direct
+  external web access to backups is blocked.
 - The maintenance script `/usr/local/sbin/backup-maintenance` is runnable by
   `d.miller` via `sudo` without a password, and it sources
   `/opt/backup/maintenance.conf`, which is writable by `d.miller`.

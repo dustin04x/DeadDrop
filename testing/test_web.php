@@ -27,7 +27,7 @@ echo "Status: " . $http_response_header[0] . "\n";
 echo "X-Powered-By: " . ($hdrs["x-powered-by"] ?? "MISSING") . "\n";
 echo "X-Node-ID: " . ($hdrs["x-node-id"] ?? "MISSING") . "\n";
 assert(strpos($html, "BLACKVAULT") !== false, "Branding missing");
-assert(strpos($html, "/backups/bv-backup-20240314.tar.gz") !== false, "Backup link lead missing");
+assert(strpos($html, "/opt/backup/bv-backup-20240314.tar.gz") !== false, "Backup link lead missing");
 assert(strpos($html, "d.miller") !== false, "Operator lead missing");
 echo "[OK] index.php PASSED\n\n";
 
@@ -111,14 +111,15 @@ assert(strpos($goodLoginRes, "Operator Session Active") !== false, "Session acti
 assert(strpos($goodLoginRes, "d.miller") !== false, "Operator username not shown on valid login");
 echo "[OK] Valid login authorization PASSED\n\n";
 
-echo "=== 6. Testing Static Assets & Backups ===\n";
+echo "=== 6. Testing Static Assets & Local Storage Isolation ===\n";
 $css = file_get_contents("http://127.0.0.1:8000/assets/style.css");
 assert(strpos($css, "--bg-body") !== false, "CSS missing root vars");
 $js = file_get_contents("http://127.0.0.1:8000/assets/app.js");
 assert(strpos($js, "handleFileSelected") !== false, "JS missing file handling");
-$backupFile = file_get_contents("http://127.0.0.1:8000/backups/bv-backup-20240314.tar.gz");
-assert(strlen($backupFile) > 0, "Backup file empty or not accessible");
-echo "[OK] Static assets and backup archive PASSED\n\n";
+$backupCheckContext = stream_context_create(['http' => ['ignore_errors' => true]]);
+$backupRes = file_get_contents("http://127.0.0.1:8000/backups/bv-backup-20240314.tar.gz", false, $backupCheckContext);
+assert(strpos($http_response_header[0], "403") !== false || strpos($http_response_header[0], "404") !== false, "Backups should not be accessible over web!");
+echo "[OK] Static assets and local backup isolation PASSED\n\n";
 
 // Cleanup test files
 if (file_exists("/web/uploads/exploit_check.php")) {

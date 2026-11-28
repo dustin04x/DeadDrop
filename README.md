@@ -43,7 +43,7 @@ An administrative handover note and temporary operational files were left unpurg
 
 - **Web Gateway (`web/`)**: A dark-themed corporate portal featuring node status metrics, an employee authentication gateway, and a direct payload dropzone.
 - **Process Supervisor (`config/supervisord.conf`)**: Runs Nginx, PHP 8.2-FPM, and OpenSSH concurrently in a non-systemd container environment.
-- **Web Server Configuration (`config/nginx.conf`)**: Configured with directory indexing enabled for the `/backups/` route and FastCGI routing to PHP-FPM.
+- **Web Server Configuration (`config/nginx.conf`)**: Configured with strict access controls (blocking direct `/backups/` web access) and FastCGI routing to PHP-FPM.
 - **SSH Daemon Configuration (`config/sshd_config`)**: Restricts SSH access to user `d.miller` with password authentication enabled on port 22.
 - **Maintenance Automation (`scripts/backup-maintenance`)**: A root-owned administrative script executed via `sudo` with `NOPASSWD`.
 

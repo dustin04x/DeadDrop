@@ -26,7 +26,7 @@ a distributable virtual appliance.
 1. Web reconnaissance & directory discovery.
 2. Discover an unrestricted PHP file upload (`/upload.php`).
 3. Upload a PHP payload and obtain RCE as the Nginx/PHP worker account (`nginx`).
-4. Discover the exposed backup archive (`/backups/bv-backup-20240314.tar.gz`).
+4. Discover the internal backup archive via RCE (`/opt/backup/bv-backup-20240314.tar.gz`).
 5. Extract SSH credentials for `d.miller` from `operator_notes.txt`.
 6. Connect over SSH as `d.miller`.
 7. Discover the sudo misconfiguration (`NOPASSWD: /usr/local/sbin/backup-maintenance`).
@@ -132,7 +132,7 @@ backup archive credentials, SSH login, `sudo -l`, writable
 ## Lab security warning
 
 DEAD DROP contains deliberate security flaws (unrestricted PHP upload,
-directory listing of backups, writable sourced sudo config). Run it
+internal credential-bearing backup, writable sourced sudo config). Run it
 exclusively in an isolated virtual lab. Do not expose its ports to untrusted
 or public networks.
 
